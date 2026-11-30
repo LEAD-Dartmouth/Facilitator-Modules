@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Expression Advisor Refresher, Module One: Your Role on Site</title>
+<style>
+  :root {
+    --bg: #e9eeeb;
+    --surface: #ffffff;
+    --ink: #14231b;
+    --muted: #4b5a52;
+    --rule: #cdd7d1;
+    --pine: #00693e;
+    --pine-deep: #004a2b;
+    --pine-tint: #e1f0e8;
+    --on-pine: #ffffff;
+    --slate: #1f4e79;
+    --slate-tint: #e3edf6;
+    --focus: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b130f;
+      --surface: #16241d;
+      --ink: #e6efe9;
+      --muted: #a7b8ae;
+      --rule: #2c4036;
+      --pine: #5fc08f;
+      --pine-deep: #8bd8b0;
+      --pine-tint: #19382a;
+      --on-pine: #0b130f;
+      --slate: #8fbbe6;
+      --slate-tint: #1a2d40;
+      --focus: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .app { max-width: 60rem; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: 1rem; }
+  .bar { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: 0.25rem 0.25rem 0.6rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; color: var(--muted); }
+  .rail { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; margin-bottom: 1rem; }
+  .rail span { display: block; height: 100%; width: 0; background: var(--pine); transition: width 0.25s ease; }
+  @media (prefers-reduced-motion: reduce) { .rail span { transition: none; } }
+
+  .slide {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: clamp(1.4rem, 4vw, 3rem);
+    min-height: 26rem;
+  }
+  .slide:focus { outline: none; }
+  .slide h2 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.2; margin: 0 0 1.4rem; color: var(--pine-deep); }
+  .slide p { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.55; margin: 0 0 1.1rem; max-width: 40rem; }
+  .slide ul { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; margin: 0 0 1.1rem; padding-left: 1.4rem; max-width: 40rem; }
+  .slide li { margin-bottom: 0.7rem; }
+  .callout { border-left: 5px solid var(--pine); background: var(--pine-tint); padding: 1rem 1.3rem; margin: 1.4rem 0 0; max-width: 40rem; }
+  .callout p { margin: 0; }
+
+  .slide.title-slide, .slide.end-slide.done-slide { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .slide.title-slide { background: #0f3a26; border-color: #0f3a26; color: #eaf6ef; }
+  }
+  .title-slide { display: flex; flex-direction: column; justify-content: center; }
+  .title-slide .kicker { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; margin: 0 0 1rem; opacity: 0.85; }
+  .title-slide h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 1.5rem; font-weight: 700; }
+  .title-slide p { opacity: 0.92; }
+
+  .check-tag { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--pine-deep); margin: 0 0 0.8rem; }
+  .q-prompt { font-size: clamp(1.25rem, 2.8vw, 1.6rem); line-height: 1.4; font-weight: 600; margin: 0 0 1.3rem; max-width: 42rem; }
+  .opts { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.7rem; max-width: 42rem; }
+  .slide ul.opts, .slide ul.review { padding-left: 0; }
+  .opts li { margin: 0; }
+  button.opt {
+    width: 100%; text-align: left; font: inherit; font-size: 1.1rem; line-height: 1.45; color: var(--ink);
+    background: var(--surface); border: 2px solid var(--rule); border-radius: 6px; padding: 0.85rem 1rem; cursor: pointer;
+  }
+  button.opt:hover:not(:disabled) { border-color: var(--pine); }
+  button.opt:disabled { cursor: default; }
+  button.opt.right { border-color: var(--pine); background: var(--pine-tint); }
+  button.opt.chosen-wrong { border-color: var(--slate); background: var(--slate-tint); }
+  .feedback { border-radius: 6px; padding: 1rem 1.2rem; margin: 0; max-width: 42rem; border: 2px solid var(--rule); }
+  .feedback.good { border-color: var(--pine); background: var(--pine-tint); }
+  .feedback.learn { border-color: var(--slate); background: var(--slate-tint); }
+  .slide .feedback p { font-size: 1.05rem; line-height: 1.5; margin: 0 0 0.6rem; }
+  .slide .feedback p:last-child { margin-bottom: 0; }
+  .feedback .verdict { font-weight: 700; }
+  .hint { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--muted); }
+
+  .nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0 0.25rem; }
+  .btn {
+    font: inherit; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 600;
+    color: var(--on-pine); background: var(--pine); border: 2px solid var(--pine); border-radius: 6px; padding: 0.7rem 1.6rem; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn:hover:not(:disabled) { background: var(--pine-deep); border-color: var(--pine-deep); }
+  .btn.secondary { color: var(--pine-deep); background: transparent; border-color: var(--pine); }
+  .btn.secondary:hover:not(:disabled) { background: var(--pine-tint); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .nav .spacer { flex: 1; }
+
+  .score { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; color: var(--pine-deep); margin: 0 0 0.8rem; }
+  .review { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 42rem; }
+  .review li { border-top: 1px solid var(--rule); padding: 0.8rem 0; margin: 0; }
+  .slide .review p { font-size: 1.05rem; margin: 0 0 0.3rem; }
+  .review .rq { font-weight: 600; }
+  .review .ra { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  noscript { display: block; padding: 1rem; border: 2px solid var(--slate); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><span>Free Expression Advisor Refresher, module one</span><span id="counter"></span></div>
+  <div class="rail" aria-hidden="true"><span id="fill"></span></div>
+  <main id="slide" class="slide" tabindex="-1"></main>
+  <nav class="nav" aria-label="Slide navigation">
+    <button type="button" class="btn secondary" id="back">Back</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn" id="next">Next</button>
+  </nav>
+  <noscript>This refresher needs JavaScript. Please enable it in your browser and reload the page.</noscript>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Address of the completion form.
+  var COMPLETION_FORM_URL = "https://forms.gle/rjhpcucrtjYbdWqk7";
+
+  var ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function words(n) {
+    if (n < 20) return ONES[n];
+    var t = Math.floor(n / 10), o = n % 10;
+    return TENS[t] + (o ? "-" + ONES[o] : "");
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- Knowledge checks ---------- */
+  var QUESTIONS = [
+    /* 0 */ {
+      prompt: "A student at a demonstration asks why you are there and whether you are keeping track of who takes part. Which description of your role is accurate?",
+      why: "Free Expression Advisors give guidance and support around Rights and Responsibilities and relevant policies. The focus of the role is not surveillance.",
+      options: [
+        { t: "Guidance and support around Rights and Responsibilities and relevant policies, not surveillance.", ok: true,
+          fb: "You are there as a resource for students." },
+        { t: "Monitoring who participates and reporting names to the College.", ok: false,
+          fb: "The focus is not surveillance. Advisors do not identify participants or monitor who takes part." },
+        { t: "Enforcing the rules so the activity stays within policy.", ok: false,
+          fb: "Advisors do not enforce policies or laws." },
+        { t: "Representing the College’s position on the cause.", ok: false,
+          fb: "Advisors do not comment on the nature of the activity or speak on behalf of the institution." }
+      ]
+    },
+    /* 1 */ {
+      prompt: "What is an Advisor’s relationship to policies such as the Freedom of Expression and Dissent policy and state law on disorderly conduct?",
+      why: "Advisors use these policies as a frame of reference and as the basis for guidance. They do not enforce them, and they do not decide on discipline or arrest.",
+      options: [
+        { t: "Advisors know them as a frame of reference but do not enforce them.", ok: true,
+          fb: "You need to know the policies well enough to offer guidance. Enforcement belongs to others." },
+        { t: "Advisors enforce them on the spot at demonstrations.", ok: false,
+          fb: "Advisors do not enforce policies or laws." },
+        { t: "Advisors decide whether a violation deserves discipline or arrest.", ok: false,
+          fb: "Advisors do not make decisions regarding discipline or arrest." },
+        { t: "Advisors can set them aside when students ask for help.", ok: false,
+          fb: "Offering guidance on Rights and Responsibilities and relevant policies is part of the role, so you need to know them." }
+      ]
+    },
+    /* 2 */ {
+      prompt: "Which of these is dissent, not disruption?",
+      why: "Dissent does not obstruct the principal functions and activities of the institution, and it is not unlawful or prohibited conduct. Registered, permitted demonstrations and non-disruptive walk-outs are listed examples.",
+      options: [
+        { t: "A registered demonstration held outside, with the necessary permits.", ok: true,
+          fb: "This is dissent. It is within the bounds of registration and permitting." },
+        { t: "Chanting and yelling in an academic space.", ok: false,
+          fb: "Chanting and yelling in academic spaces is disruption." },
+        { t: "Blocking a building entrance so employees cannot get in or out.", ok: false,
+          fb: "Preventing people from entering or exiting a building is disruption." },
+        { t: "Occupying a space on campus.", ok: false,
+          fb: "Occupying spaces on campus is disruption." }
+      ]
+    },
+    /* 3 */ {
+      prompt: "Which of these is disruption?",
+      why: "Disruption obstructs the principal functions and activities of the institution, or it is unlawful activity or prohibited conduct. Blocking entrances is a listed example.",
+      options: [
+        { t: "Participants block a building entrance so employees cannot get in or out.", ok: true,
+          fb: "Blocking access to a building is disruption." },
+        { t: "Protesters hold signs on the sidewalk outside a building.", ok: false,
+          fb: "This is dissent, as long as the signs stay on the sidewalk and the entrance stays clear." },
+        { t: "Participants stage a non-disruptive walk-out at an event.", ok: false,
+          fb: "A non-disruptive, non-obstructive walk-out is dissent." },
+        { t: "A demonstration stays within its registered location and hours.", ok: false,
+          fb: "Staying within registration and permit bounds is dissent." }
+      ]
+    },
+    /* 4 */ {
+      prompt: "You arrive on time at a demonstration, and DOSS and Hanover Police are on site. What should you do?",
+      why: "If DOSS and Hanover Police are present, introduce yourself if you are comfortable doing so, as discreetly as you like, so they know who you are and why you are there. This lets them know a College administrator is there as a liaison to support the students.",
+      options: [
+        { t: "If you are comfortable, introduce yourself, as discreetly as you like, so they know who you are and why you are there.", ok: true,
+          fb: "A discreet introduction lets them know a College representative is there specifically to support the participants." },
+        { t: "Skip any introduction, because DOSS and the police do not need to know you are there.", ok: false,
+          fb: "Part of the role is making sure DOSS and police know a College administrator is there to support the students. You can do this discreetly." },
+        { t: "Offer to point out the organizers so they can speak to them.", ok: false,
+          fb: "Advisors do not identify participants to police." },
+        { t: "Ask them to leave so students feel more comfortable.", ok: false,
+          fb: "Advisors do not interfere with DOSS or law enforcement." }
+      ]
+    },
+    /* 5 */ {
+      prompt: "You arrive at a demonstration and do not know any of the participants. What should you do?",
+      why: "Check in with participants you know. If you do not know anyone, try to identify a student willing to talk, and let them know you are there as a resource for guidance around their Rights and Responsibilities and relevant policies.",
+      options: [
+        { t: "Find a student willing to talk, and tell them you are there as a resource for guidance on Rights and Responsibilities.", ok: true,
+          fb: "Starting a conversation lets students know what you are there to do." },
+        { t: "Watch from a distance and take notes on who is present.", ok: false,
+          fb: "The focus of the role is not surveillance. It is guidance and support." },
+        { t: "Tell the group the activity is unregistered and must disperse.", ok: false,
+          fb: "Advisors do not enforce policies or laws." },
+        { t: "Wait for DOSS to introduce you to the students.", ok: false,
+          fb: "You introduce yourself and your role to students directly." }
+      ]
+    },
+    /* 6 */ {
+      prompt: "Dissent appears to be turning into disruption. Whose call is it to notify DOSS or law enforcement and to decide how to respond?",
+      why: "Stay put, keep focusing on the students you are there for, and note what is changing for your own awareness and the later debrief. Notifying DOSS or law enforcement and deciding how to respond is not your call.",
+      options: [
+        { t: "Not yours. If DOSS or law enforcement are present, they assess and act independently.", ok: true,
+          fb: "You are there to support students, not to manage the disruption." },
+        { t: "Yours, because you are the College’s representative on site.", ok: false,
+          fb: "Advisors do not notify DOSS or law enforcement or decide how to respond to a disruption." },
+        { t: "Yours, once the noise level gets high enough.", ok: false,
+          fb: "Noise level does not change this. Advisors do not make that call." },
+        { t: "The students’, since it is their demonstration.", ok: false,
+          fb: "Students do not decide how DOSS or law enforcement respond." }
+      ]
+    },
+    /* 7 */ {
+      prompt: "Which of these is something an Advisor may do at a demonstration?",
+      why: "Advisors offer guidance on Rights and Responsibilities and relevant policies. They do not enforce policies or laws, guarantee there will be no consequences, interfere with administrative, DOSS, or law enforcement actions, decide on discipline or arrest, make physical contact, take photos, comment to journalists, identify participants to police, or notify DOSS or law enforcement themselves.",
+      options: [
+        { t: "Offer guidance on Rights and Responsibilities and relevant policies.", ok: true,
+          fb: "This is the heart of the role." },
+        { t: "Take photos of the crowd to share with the Director.", ok: false,
+          fb: "Advisors do not take photos." },
+        { t: "Tell students nothing will happen to them if they stay.", ok: false,
+          fb: "Advisors do not guarantee that there will be no consequences." },
+        { t: "Point out organizers to police.", ok: false,
+          fb: "Advisors do not identify participants to police." }
+      ]
+    },
+    /* 8 */ {
+      prompt: "What do you do after a demonstration?",
+      why: "Follow up with students afterward and share feedback or concerns with the Director of Civic Expression, Engagement, and Leadership or the Chief Student Affairs Officer. Email the Director if there is something to report.",
+      options: [
+        { t: "Follow up with students, and share feedback or concerns with the Director or the Chief Student Affairs Officer.", ok: true,
+          fb: "Following up closes the loop with students and gives the College useful information." },
+        { t: "Nothing, since the activity is over.", ok: false,
+          fb: "Follow-up is part of the role." },
+        { t: "Give the police a list of the students you spoke with.", ok: false,
+          fb: "Advisors do not identify participants to police." },
+        { t: "Post what you saw on social media.", ok: false,
+          fb: "Advisors do not comment on the activity or speak on behalf of the institution." }
+      ]
+    },
+    /* 9: scenario */ {
+      prompt: "At a registered demonstration, a student you know asks whether anything will happen to them if the group stays after the permit’s end time. What is the correct course of action?",
+      why: "Advisors tell hard truths about potential consequences for potential law or policy violations, and they point students to relevant policies and resources. They do not guarantee that there will be no consequences.",
+      options: [
+        { t: "Be honest that staying past the permit’s end time could have consequences, and point the student to the relevant policies.", ok: true,
+          fb: "Honest guidance about possible consequences helps students make informed choices." },
+        { t: "Assure the student that nothing will happen, since the demonstration began within its permit.", ok: false,
+          fb: "Advisors do not guarantee that there will be no consequences." },
+        { t: "Tell the student you will report them if they stay.", ok: false,
+          fb: "Advisors do not enforce policies or identify participants to police." },
+        { t: "Decline to answer, since Advisors cannot discuss consequences.", ok: false,
+          fb: "Offering guidance, including about possible consequences, is part of the role." }
+      ]
+    },
+    /* 10: scenario */ {
+      prompt: "A rally on the Green stays on the paths and lawns. A Hanover Police officer walks toward the group, and a student asks you to stand between the officer and the group so the officer cannot speak to them. What is the correct course of action?",
+      why: "Advisors do not interfere with administrative, DOSS, or law enforcement actions, and they do not make physical contact or escalate the situation. You remain a visible liaison who supports the students.",
+      options: [
+        { t: "Decline, explain that you are a resource and liaison, and keep supporting the students.", ok: true,
+          fb: "You support the students without interfering with law enforcement." },
+        { t: "Stand between the officer and the group.", ok: false,
+          fb: "Advisors do not interfere with law enforcement actions or escalate the situation." },
+        { t: "Tell the officer to leave.", ok: false,
+          fb: "Advisors do not interfere with DOSS or law enforcement." },
+        { t: "Photograph the officer so the students have a record.", ok: false,
+          fb: "Advisors do not take photos." }
+      ]
+    },
+    /* 11: scenario */ {
+      prompt: "During a demonstration, a journalist asks what you think of the protest and whether the College supports it. What is the correct course of action?",
+      why: "Advisors do not comment on the nature of the expressive activity, the protest, or the required response, and they do not speak on behalf of the institution to journalists.",
+      options: [
+        { t: "Decline to comment, since Advisors do not comment on the activity or speak on behalf of the institution.", ok: true,
+          fb: "This keeps you in your role as a resource for students." },
+        { t: "Explain the College’s position on the demonstration.", ok: false,
+          fb: "Advisors do not speak on behalf of the institution." },
+        { t: "Give a brief factual summary of what you have seen.", ok: false,
+          fb: "A summary is a comment on the activity. Advisors do not offer one." },
+        { t: "Tell the journalist which students are organizing the demonstration.", ok: false,
+          fb: "Advisors do not identify participants." }
+      ]
+    },
+    /* 12: scenario */ {
+      prompt: "At a demonstration outside a building, participants move from the sidewalk to physically block the entrance so employees cannot get in or out. DOSS officers are nearby but have not acted. What is the correct course of action?",
+      why: "Blocking an entrance is disruption. Stay put, keep focusing on the students you are there for, and note what is changing for your own awareness and the later debrief. Responding to the disruption is not your role.",
+      options: [
+        { t: "Stay with the students you are there for, note what is changing, and leave the response to DOSS.", ok: true,
+          fb: "You are there to support students, not to manage the disruption." },
+        { t: "Tell DOSS to clear the entrance.", ok: false,
+          fb: "Notifying DOSS and deciding how to respond is not your call. They assess and act independently." },
+        { t: "Stand in the doorway to let employees through yourself.", ok: false,
+          fb: "Advisors do not make physical contact or escalate the situation." },
+        { t: "Promise the participants there will be no consequences if they move.", ok: false,
+          fb: "Advisors do not guarantee that there will be no consequences." }
+      ]
+    },
+    /* 13: scenario */ {
+      prompt: "A demonstration has become disruptive. A student next to you looks ready to climb a structure that is not meant for climbing. What is the correct course of action?",
+      why: "In a disruption, you focus on students’ safety and their awareness of possible consequences, not on stopping the activity yourself. Advisors do not make physical contact, take photos, or notify DOSS or law enforcement themselves.",
+      options: [
+        { t: "Talk with the student about their safety and the possible consequences, without trying to stop them physically.", ok: true,
+          fb: "Safety and awareness of consequences are your focus." },
+        { t: "Grab the student’s arm.", ok: false,
+          fb: "Advisors do not make physical contact or escalate the situation." },
+        { t: "Photograph the student to document it for the Director.", ok: false,
+          fb: "Advisors do not take photos." },
+        { t: "Call law enforcement yourself.", ok: false,
+          fb: "Advisors do not notify DOSS or law enforcement themselves." }
+      ]
+    },
+    /* 14: scenario */ {
+      prompt: "After a demonstration, you realize a student you spoke with seemed anxious about possible consequences. What is the correct course of action?",
+      why: "Follow up with students afterward and share feedback or concerns with the Director of Civic Expression, Engagement, and Leadership or the Chief Student Affairs Officer.",
+      options: [
+        { t: "Follow up with the student, and share your concerns with the Director or the Chief Student Affairs Officer.", ok: true,
+          fb: "Follow-up supports the student and gets your observations to the right people." },
+        { t: "Say nothing, since the activity is over.", ok: false,
+          fb: "Follow-up afterward is part of the role." },
+        { t: "Tell the police which student seemed anxious.", ok: false,
+          fb: "Advisors do not identify participants to police." },
+        { t: "Post a general reflection on social media.", ok: false,
+          fb: "Advisors do not comment on the activity or speak on behalf of the institution." }
+      ]
+    }
+  ];
+
+  /* ---------- Slides ---------- */
+  var SLIDES = [
+    { t: "title" },
+
+    { t: "content", title: "What you will cover", body: [
+      { p: "By the end of this module, you will be able to:" },
+      { ul: [
+        "describe the Free Expression Advisor role",
+        "distinguish dissent from disruption",
+        "walk through what you do before, during, and after an expressive activity",
+        "know what to do if dissent appears to be becoming disruption",
+        "know what Advisors do not do on site"
+      ] },
+      { callout: "Short knowledge checks appear along the way, and scenarios close out the module. There is no passing score, and you can restart as often as you like." }
+    ] },
+
+    { t: "content", title: "Why Dartmouth has Advisors", body: [
+      { p: "Dartmouth prizes, defends, and upholds freedom of expression and dissent as fundamental to its academic mission." },
+      { p: "The Free Expression Advisor program provides guidance to students who are planning or taking part in rallies, protests, and demonstrations, even when they are spontaneous or unregistered." }
+    ] },
+
+    { t: "content", title: "What Advisors do", body: [
+      { ul: [
+        "Help students understand logistics, permits, local ordinances, and how free expression and community standards policies might apply to what they are planning.",
+        "Point students toward resources, including the Freedom of Expression and Dissent site, their sponsoring unit advisor, and the Director of Civic Expression, Engagement, and Leadership.",
+        "Be present on site to support students, answer their questions, and offer guidance to help them stay within their rights.",
+        "Serve as a visible liaison, so law enforcement and Safety and Security know a College representative is there to support the participants."
+      ] }
+    ] },
+
+    { t: "content", title: "Guidance, not surveillance", body: [
+      { p: "The focus of the role is not surveillance. It is guidance and support around Rights and Responsibilities and relevant policies." },
+      { callout: "You are there as a resource for students, not to enforce policy." }
+    ] },
+
+    { t: "check", q: 0 },
+
+    { t: "content", title: "Policies to know", body: [
+      { p: "Know these as a frame of reference:" },
+      { ul: [
+        "the Freedom of Expression and Dissent policy",
+        "Dartmouth Students’ Rights and Responsibilities for Expressive Activities",
+        "Guidelines and Considerations for Students and Student Organizations in Planning Expressive Activities",
+        "the Standards of Conduct",
+        "state law on criminal trespass and disorderly conduct"
+      ] },
+      { callout: "Advisors do not enforce these policies or laws. You use them to guide and support students." }
+    ] },
+
+    { t: "check", q: 1 },
+
+    { t: "content", title: "Where you may be called", body: [
+      { p: "Advisors are most often requested for planned or spontaneous expressive activities including protests, demonstrations, vigils, and walk-outs. Advisors are also requested at planned institutional events such as Commencement and Convocation." },
+      { p: "Examples include:" },
+      { ul: [
+        "protests outside Parkhurst",
+        "demonstrations outside the Hanover Inn",
+        "protests outside Moore or other academic buildings",
+        "demonstrations on the Green",
+        "a spontaneous demonstration in response to a political decision or a geopolitical event"
+      ] }
+    ] },
+
+    { t: "content", title: "What is dissent?", body: [
+      { p: "Dissent is the expression of opinions, views, or values at variance with those being expressed by others, in a manner that does not obstruct, disrupt, or threaten anyone, the campus community, or the functioning of an event." },
+      { p: "Dissent might be distracting, but it is not disabling. It does not obstruct the principal functions and activities of the institution, and it is not unlawful activity or prohibited conduct." }
+    ] },
+
+    { t: "content", title: "Examples of dissent", body: [
+      { ul: [
+        "registered demonstrations, with the necessary town permits if outside",
+        "staging a non-disruptive, non-obstructive walk-out at an event",
+        "protesting outside a physical venue with approval and proper permitting"
+      ] },
+      { callout: "In each case, the action does not prevent an activity or event from proceeding and does not obstruct the principal functions and activities of the institution." }
+    ] },
+
+    { t: "content", title: "What is disruption?", body: [
+      { p: "Disruption obstructs the principal functions and activities of the institution. It also includes unlawful activity or prohibited conduct such as harassment, discrimination, retaliation, coercion, or threat." },
+      { p: "Examples include:" },
+      { ul: [
+        "chanting, yelling, or clapping in academic spaces",
+        "blocking others’ ability to see or watch an event",
+        "preventing attendees or guests from entering or exiting a venue or building",
+        "occupying spaces on campus"
+      ] }
+    ] },
+
+    { t: "content", title: "Dissent or disruption? Noise, space, and access", body: [
+      { ul: [
+        "Noise and space: signs held up in the back of a room are dissent. If the holders stand and move toward the front, blocking others’ view of a speaker or panel, it becomes disruption.",
+        "Access and movement: a march or rally on the Green that stays on paths and lawns is dissent. One that spills into building entrances or blocks a walkway so people cannot get to class or an event is disruption.",
+        "Protesters outside Parkhurst holding signs on the sidewalk are dissent. Protesters physically blocking the entrance so employees cannot get in or out are disrupting."
+      ] }
+    ] },
+
+    { t: "content", title: "Dissent or disruption? Time, property, and safety", body: [
+      { ul: [
+        "Escalation over time: a demonstration that starts within permit or registration bounds is dissent. If it continues past the permit’s end time or moves to an unauthorized location, it becomes disruption.",
+        "Property and safety: chalking or posting flyers in designated areas is dissent. Damaging property, blocking fire exits, or climbing on structures not meant for that use is disruption."
+      ] }
+    ] },
+
+    { t: "check", q: 2 },
+    { t: "check", q: 3 },
+
+    { t: "content", title: "Before you go", body: [
+      { p: "Gather what information is available, such as the time, the place, and anything on the radar. For spontaneous activities, this may be limited or last-minute." },
+      { p: "Review the best practice guidelines." }
+    ] },
+
+    { t: "content", title: "When you arrive", body: [
+      { p: "Arrive on time. If DOSS and Hanover Police are present, introduce yourself if you are comfortable doing so, as discreetly as you like, to make sure they know who you are and why you are there." }
+    ] },
+
+    { t: "check", q: 4 },
+
+    { t: "content", title: "Connect with students", body: [
+      { p: "Check in with participants you know, and let them know you are there as a resource for guidance around their Rights and Responsibilities and relevant policies." },
+      { p: "If you do not know any participants, try to identify a student willing to talk, and tell them your role." }
+    ] },
+
+    { t: "check", q: 5 },
+
+    { t: "content", title: "Offer support, and liaise", body: [
+      { p: "Offer a voice of support as requested, or as you feel comfortable offering guidance around students’ actions." },
+      { p: "While on site, liaise with the Chief Student Affairs Officer and the Director of Civic Expression, Engagement, and Leadership as needed." }
+    ] },
+
+    { t: "content", title: "If dissent appears to be becoming disruption", body: [
+      { ul: [
+        "Stay put and keep focusing on the students you are there for. Note what is changing, such as louder noise, blocking, or targeting someone specific, for your own awareness and the later debrief.",
+        "Notifying DOSS or law enforcement, and deciding how to respond, is not your call. If they are present, they assess and act independently.",
+        "Keep checking in with students you know. Focus on their safety and their awareness of possible consequences, not on stopping the activity yourself."
+      ] }
+    ] },
+
+    { t: "check", q: 6 },
+
+    { t: "content", title: "For your awareness: how DOSS responds", body: [
+      { ul: [
+        "DOSS informs individuals of policies and suggests corrective actions.",
+        "DOSS refers allegations of misconduct to Community Standards or the appropriate office.",
+        "If the disruption continues, DOSS responds directly. DOSS does not physically remove individuals.",
+        "Hanover Police may remove individuals, which is likely to lead to arrest."
+      ] }
+    ] },
+
+    { t: "content", title: "What Advisors do not do", body: [
+      { p: "Advisors do not:" },
+      { ul: [
+        "enforce policies or laws",
+        "guarantee students there will not be consequences, or interfere with administrative, DOSS, or law enforcement actions",
+        "make decisions regarding discipline or arrest",
+        "make physical contact or escalate the situation",
+        "take photos",
+        "comment on the nature of the activity, the protest, or the required response, or speak on behalf of the institution to journalists",
+        "identify participants to police",
+        "notify DOSS or law enforcement themselves"
+      ] }
+    ] },
+
+    { t: "check", q: 7 },
+
+    { t: "content", title: "Afterward", body: [
+      { p: "Email the Director of Civic Expression, Engagement, and Leadership if there is something to report." },
+      { p: "Follow up with students afterward, and share feedback or concerns with the Director and the Chief Student Affairs Officer." }
+    ] },
+
+    { t: "check", q: 8 },
+
+    { t: "content", title: "Key points", body: [
+      { ul: [
+        "An Advisor is a resource for students: guidance and support, not surveillance or enforcement.",
+        "Dissent does not obstruct the institution’s functions or break the rules. Disruption does.",
+        "If you are comfortable, let DOSS and Hanover Police know who you are, and connect with students about their Rights and Responsibilities.",
+        "If dissent appears to be becoming disruption, stay put, note what is changing, and focus on students’ safety and awareness of consequences.",
+        "Notifying DOSS or law enforcement is not your call.",
+        "Do not enforce, guarantee outcomes, make physical contact, take photos, or speak to journalists.",
+        "Follow up with students, and email the Director if there is something to report."
+      ] }
+    ] },
+
+    { t: "content", title: "Scenarios", body: [
+      { p: "Each of the next six scenarios describes something that could happen on site. For each one, choose the correct course of action." },
+      { callout: "As before, there is no passing score, and every answer comes with an explanation." }
+    ] },
+
+    { t: "check", q: 9, scenario: true },
+    { t: "check", q: 10, scenario: true },
+    { t: "check", q: 11, scenario: true },
+    { t: "check", q: 12, scenario: true },
+    { t: "check", q: 13, scenario: true },
+    { t: "check", q: 14, scenario: true },
+
+    { t: "end" }
+  ];
+
+  // Number the knowledge checks.
+  var checkCount = 0;
+  SLIDES.forEach(function (s) { if (s.t === "check") { checkCount += 1; s.n = checkCount; } });
+
+  /* ---------- State and helpers ---------- */
+  var slideEl = document.getElementById("slide");
+  var backBtn = document.getElementById("back");
+  var nextBtn = document.getElementById("next");
+  var counter = document.getElementById("counter");
+  var fill = document.getElementById("fill");
+  var state = { pos: 0, answers: {}, order: [] };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = a[k]; a[k] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function reset() {
+    state.pos = 0;
+    state.answers = {};
+    state.order = QUESTIONS.map(function (q) { return shuffle(q.options); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderBody(container, body) {
+    body.forEach(function (b) {
+      if (b.p) container.appendChild(el("p", null, b.p));
+      else if (b.ul) {
+        var ul = el("ul");
+        b.ul.forEach(function (item) { ul.appendChild(el("li", null, item)); });
+        container.appendChild(ul);
+      } else if (b.callout) {
+        var c = el("div", "callout");
+        c.appendChild(el("p", null, b.callout));
+        container.appendChild(c);
+      }
+    });
+  }
+
+  function renderTitle() {
+    slideEl.className = "slide title-slide";
+    slideEl.innerHTML = "";
+    slideEl.appendChild(el("p", "kicker", "Free Expression Advisor Refresher"));
+    var h = el("h1", null, "Module one: Your role on site");
+    h.id = "slide-heading";
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    slideEl.appendChild(el("p", null, "Work through the slides at your own pace. Use Next and Back to move, or the arrow keys."));
+    slideEl.appendChild(el("p", null, "There is no passing score, and you can restart as often as you like."));
+    return h;
+  }
+
+  function renderContent(s) {
+    slideEl.className = "slide";
+    slideEl.innerHTML = "";
+    var h = el("h2", null, s.title);
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    renderBody(slideEl, s.body);
+    return h;
+  }
+
+  function renderCheck(s) {
+    slideEl.className = "slide";
+    slideEl.innerHTML = "";
+    var q = QUESTIONS[s.q];
+    var opts = state.order[s.q];
+    slideEl.appendChild(el("p", "check-tag", (s.scenario ? "Scenario" : "Knowledge check") + ", question " + words(s.n) + " of " + words(checkCount)));
+    var prompt = el("p", "q-prompt", q.prompt);
+    prompt.id = "q-prompt";
+    prompt.tabIndex = -1;
+    slideEl.appendChild(prompt);
+
+    var list = el("ul", "opts");
+    list.setAttribute("aria-labelledby", "q-prompt");
+    var buttons = [];
+    var fbBox = el("div");
+    fbBox.setAttribute("aria-live", "polite");
+    var hint = el("p", "hint", "Choose an answer to continue.");
+
+    opts.forEach(function (o) {
+      var li = el("li");
+      var b = el("button", "opt", o.t);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        if (state.answers[s.q]) return;
+        state.answers[s.q] = o;
+        lock(buttons, o);
+        showFeedback(fbBox, q, o);
+        hint.remove();
+        updateNav();
+        nextBtn.focus({ preventScroll: true });
+        fbBox.scrollIntoView({ block: "nearest" });
+      });
+      buttons.push({ btn: b, opt: o });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    slideEl.appendChild(list);
+    slideEl.appendChild(fbBox);
+
+    if (state.answers[s.q]) {
+      lock(buttons, state.answers[s.q]);
+      showFeedback(fbBox, q, state.answers[s.q]);
+    } else {
+      slideEl.appendChild(hint);
+    }
+    return prompt;
+  }
+
+  function lock(buttons, picked) {
+    buttons.forEach(function (x) {
+      x.btn.disabled = true;
+      if (x.opt.ok) x.btn.classList.add("right");
+      else if (x.opt === picked) x.btn.classList.add("chosen-wrong");
+    });
+  }
+
+  function showFeedback(box, q, opt) {
+    box.innerHTML = "";
+    var f = el("div", "feedback " + (opt.ok ? "good" : "learn"));
+    f.appendChild(el("p", "verdict sans", opt.ok ? "That is correct." : "Not quite, and here is why."));
+    f.appendChild(el("p", null, opt.fb));
+    f.appendChild(el("p", null, q.why));
+    box.appendChild(f);
+  }
+
+  function renderEnd() {
+    slideEl.className = "slide end-slide";
+    slideEl.innerHTML = "";
+    var total = QUESTIONS.length;
+    var picks = QUESTIONS.map(function (q, i) { return { q: q, picked: state.answers[i] }; });
+    var correct = picks.filter(function (a) { return a.picked && a.picked.ok; }).length;
+
+    var h = el("h2", null, "You have reached the end of module one");
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    slideEl.appendChild(el("p", "score", "You answered " + words(correct) + " of " + words(total) + " knowledge checks correctly."));
+    slideEl.appendChild(el("p", null, "There is no passing score. Restart the module whenever you want more practice. The answer choices come back in a new order."));
+
+    var missed = picks.filter(function (a) { return a.picked && !a.picked.ok; });
+    if (missed.length) {
+      slideEl.appendChild(el("p", "sans hint", "Questions to revisit:"));
+      var ul = el("ul", "review");
+      missed.forEach(function (a) {
+        var li = el("li");
+        li.appendChild(el("p", "rq", a.q.prompt));
+        var right = a.q.options.filter(function (o) { return o.ok; })[0];
+        li.appendChild(el("p", "ra", "Best answer: " + right.t));
+        ul.appendChild(li);
+      });
+      slideEl.appendChild(ul);
+    }
+
+    var done = el("div", "callout");
+    done.appendChild(el("p", null, "Record your completion with the short form. Completion means you worked through the module, not that you reached a particular score."));
+    slideEl.appendChild(done);
+
+    var actions = el("div", "actions");
+    var link;
+    if (COMPLETION_FORM_URL) {
+      link = el("a", "btn", "Record my completion");
+      link.href = COMPLETION_FORM_URL;
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      link = el("span", "btn", "Completion form link not set yet");
+      link.setAttribute("aria-disabled", "true");
+    }
+    actions.appendChild(link);
+    var again = el("button", "btn secondary", "Restart the module");
+    again.type = "button";
+    again.addEventListener("click", function () { reset(); go(0); });
+    actions.appendChild(again);
+    slideEl.appendChild(actions);
+    return h;
+  }
+
+  function updateNav() {
+    var s = SLIDES[state.pos];
+    var last = state.pos === SLIDES.length - 1;
+    backBtn.disabled = state.pos === 0;
+    nextBtn.style.visibility = last ? "hidden" : "visible";
+    nextBtn.textContent = state.pos === 0 ? "Start" : "Next";
+    nextBtn.disabled = (s.t === "check" && !state.answers[s.q]);
+    counter.textContent = "Slide " + words(state.pos + 1) + " of " + words(SLIDES.length);
+    fill.style.width = (state.pos / (SLIDES.length - 1) * 100) + "%";
+  }
+
+  function render() {
+    var s = SLIDES[state.pos];
+    var focusTarget;
+    if (s.t === "title") focusTarget = renderTitle();
+    else if (s.t === "content") focusTarget = renderContent(s);
+    else if (s.t === "check") focusTarget = renderCheck(s);
+    else focusTarget = renderEnd();
+    updateNav();
+    window.scrollTo(0, 0);
+    if (focusTarget && state.pos !== 0) focusTarget.focus({ preventScroll: true });
+  }
+
+  function go(n) {
+    if (n < 0 || n >= SLIDES.length) return;
+    state.pos = n;
+    render();
+  }
+
+  backBtn.addEventListener("click", function () { go(state.pos - 1); });
+  nextBtn.addEventListener("click", function () { if (!nextBtn.disabled) go(state.pos + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" && !nextBtn.disabled && nextBtn.style.visibility !== "hidden") go(state.pos + 1);
+    else if (e.key === "ArrowLeft" && !backBtn.disabled) go(state.pos - 1);
+  });
+
+  reset();
+  render();
+})();
+</script>
+</body>
+</html>
