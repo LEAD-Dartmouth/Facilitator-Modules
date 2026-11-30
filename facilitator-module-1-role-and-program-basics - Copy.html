@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Expression Facilitator Refresher, Module One: Your Role on Site</title>
+<style>
+  :root {
+    --bg: #e9eeeb;
+    --surface: #ffffff;
+    --ink: #14231b;
+    --muted: #4b5a52;
+    --rule: #cdd7d1;
+    --pine: #00693e;
+    --pine-deep: #004a2b;
+    --pine-tint: #e1f0e8;
+    --on-pine: #ffffff;
+    --slate: #1f4e79;
+    --slate-tint: #e3edf6;
+    --focus: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b130f;
+      --surface: #16241d;
+      --ink: #e6efe9;
+      --muted: #a7b8ae;
+      --rule: #2c4036;
+      --pine: #5fc08f;
+      --pine-deep: #8bd8b0;
+      --pine-tint: #19382a;
+      --on-pine: #0b130f;
+      --slate: #8fbbe6;
+      --slate-tint: #1a2d40;
+      --focus: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .app { max-width: 60rem; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: 1rem; }
+  .bar { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: 0.25rem 0.25rem 0.6rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; color: var(--muted); }
+  .rail { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; margin-bottom: 1rem; }
+  .rail span { display: block; height: 100%; width: 0; background: var(--pine); transition: width 0.25s ease; }
+  @media (prefers-reduced-motion: reduce) { .rail span { transition: none; } }
+
+  .slide {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: clamp(1.4rem, 4vw, 3rem);
+    min-height: 26rem;
+  }
+  .slide:focus { outline: none; }
+  .slide h2 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.2; margin: 0 0 1.4rem; color: var(--pine-deep); }
+  .slide p { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.55; margin: 0 0 1.1rem; max-width: 40rem; }
+  .slide ul { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; margin: 0 0 1.1rem; padding-left: 1.4rem; max-width: 40rem; }
+  .slide li { margin-bottom: 0.7rem; }
+  .callout { border-left: 5px solid var(--pine); background: var(--pine-tint); padding: 1rem 1.3rem; margin: 1.4rem 0 0; max-width: 40rem; }
+  .callout p { margin: 0; }
+
+  .slide.title-slide, .slide.end-slide.done-slide { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .slide.title-slide { background: #0f3a26; border-color: #0f3a26; color: #eaf6ef; }
+  }
+  .title-slide { display: flex; flex-direction: column; justify-content: center; }
+  .title-slide .kicker { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; margin: 0 0 1rem; opacity: 0.85; }
+  .title-slide h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 1.5rem; font-weight: 700; }
+  .title-slide p { opacity: 0.92; }
+
+  .check-tag { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--pine-deep); margin: 0 0 0.8rem; }
+  .q-prompt { font-size: clamp(1.25rem, 2.8vw, 1.6rem); line-height: 1.4; font-weight: 600; margin: 0 0 1.3rem; max-width: 42rem; }
+  .opts { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.7rem; max-width: 42rem; }
+  .slide ul.opts, .slide ul.review { padding-left: 0; }
+  .opts li { margin: 0; }
+  button.opt {
+    width: 100%; text-align: left; font: inherit; font-size: 1.1rem; line-height: 1.45; color: var(--ink);
+    background: var(--surface); border: 2px solid var(--rule); border-radius: 6px; padding: 0.85rem 1rem; cursor: pointer;
+  }
+  button.opt:hover:not(:disabled) { border-color: var(--pine); }
+  button.opt:disabled { cursor: default; }
+  button.opt.right { border-color: var(--pine); background: var(--pine-tint); }
+  button.opt.chosen-wrong { border-color: var(--slate); background: var(--slate-tint); }
+  .feedback { border-radius: 6px; padding: 1rem 1.2rem; margin: 0; max-width: 42rem; border: 2px solid var(--rule); }
+  .feedback.good { border-color: var(--pine); background: var(--pine-tint); }
+  .feedback.learn { border-color: var(--slate); background: var(--slate-tint); }
+  .slide .feedback p { font-size: 1.05rem; line-height: 1.5; margin: 0 0 0.6rem; }
+  .slide .feedback p:last-child { margin-bottom: 0; }
+  .feedback .verdict { font-weight: 700; }
+  .hint { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--muted); }
+
+  .nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0 0.25rem; }
+  .btn {
+    font: inherit; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 600;
+    color: var(--on-pine); background: var(--pine); border: 2px solid var(--pine); border-radius: 6px; padding: 0.7rem 1.6rem; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn:hover:not(:disabled) { background: var(--pine-deep); border-color: var(--pine-deep); }
+  .btn.secondary { color: var(--pine-deep); background: transparent; border-color: var(--pine); }
+  .btn.secondary:hover:not(:disabled) { background: var(--pine-tint); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .nav .spacer { flex: 1; }
+
+  .score { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; color: var(--pine-deep); margin: 0 0 0.8rem; }
+  .review { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 42rem; }
+  .review li { border-top: 1px solid var(--rule); padding: 0.8rem 0; margin: 0; }
+  .slide .review p { font-size: 1.05rem; margin: 0 0 0.3rem; }
+  .review .rq { font-weight: 600; }
+  .review .ra { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  noscript { display: block; padding: 1rem; border: 2px solid var(--slate); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><span>Open Expression Facilitator Refresher, module one</span><span id="counter"></span></div>
+  <div class="rail" aria-hidden="true"><span id="fill"></span></div>
+  <main id="slide" class="slide" tabindex="-1"></main>
+  <nav class="nav" aria-label="Slide navigation">
+    <button type="button" class="btn secondary" id="back">Back</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn" id="next">Next</button>
+  </nav>
+  <noscript>This refresher needs JavaScript. Please enable it in your browser and reload the page.</noscript>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Address of the completion form.
+  var COMPLETION_FORM_URL = "https://forms.gle/rjhpcucrtjYbdWqk7";
+
+  var ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function words(n) {
+    if (n < 20) return ONES[n];
+    var t = Math.floor(n / 10), o = n % 10;
+    return TENS[t] + (o ? "-" + ONES[o] : "");
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- Knowledge checks ---------- */
+  var QUESTIONS = [
+    /* 0 */ {
+      prompt: "During a guest speaker’s talk, an audience member stays seated and holds a small sign opposing the speaker’s views. The sign blocks no one’s view, and the person is not speaking. What is the correct course of action?",
+      why: "Dissent that does not obstruct or disrupt the event is protected, and a Facilitator observes it without acting. Neutrality runs in every direction: you do not side with the speaker, the program or event host, or anyone who dissents.",
+      options: [
+        { t: "Stay where you are and keep observing.", ok: true,
+          fb: "A quiet sign that blocks no one’s view is dissent, and dissent is protected." },
+        { t: "Ask the person to put the sign down.", ok: false,
+          fb: "The sign blocks no one’s view and does not interfere with the event, so it is dissent. Asking the person to stop would treat protected expression as a problem." },
+        { t: "Alert DOSS so they can approach the person.", ok: false,
+          fb: "There is nothing for DOSS to address. Escalation is for disruption, not dissent." },
+        { t: "Tell the person you appreciate their view so they feel heard.", ok: false,
+          fb: "Facilitators do not express empathy for or with those dissenting. Neutrality means taking no side, in either direction." }
+      ]
+    },
+    /* 1 */ {
+      prompt: "What is a Facilitator’s relationship to policies such as the Freedom of Expression and Dissent policy and state law on disorderly conduct?",
+      why: "Facilitators use these policies as a frame of reference and as the basis for guidance. They do not enforce them, and they do not decide on discipline or arrest.",
+      options: [
+        { t: "Facilitators know them as a frame of reference but do not enforce them.", ok: true,
+          fb: "You need to know the policies well enough to offer guidance. Enforcement belongs to others." },
+        { t: "Facilitators enforce them on the spot at events.", ok: false,
+          fb: "Facilitators do not enforce policies." },
+        { t: "Facilitators decide whether a violation deserves discipline.", ok: false,
+          fb: "Facilitators do not make decisions about discipline or arrest." },
+        { t: "Facilitators can ignore them and follow the program or event host’s instructions.", ok: false,
+          fb: "Offering guidance on the Freedom of Expression and Dissent policy is part of the role, so you need to know it." }
+      ]
+    },
+    /* 2 */ {
+      prompt: "Which of these is dissent, not disruption?",
+      why: "Dissent might be distracting, but it does not interfere with the orderly process of the event or with others’ ability to speak or hear. Turning one’s back on a guest or speaker is a listed example, as long as it does not block anyone’s view of the program.",
+      options: [
+        { t: "An audience member turns their back on the speaker, without blocking anyone’s view.", ok: true,
+          fb: "This is dissent. It prevents no one from seeing or hearing the event." },
+        { t: "A group chants during the presentation.", ok: false,
+          fb: "Chanting is disruption. It keeps others from hearing the speaker." },
+        { t: "Attendees clap to drown out the speaker.", ok: false,
+          fb: "Clapping to drown out a speaker is disruption, sometimes called shouting down." },
+        { t: "A group stands in the doorway so no one else can enter.", ok: false,
+          fb: "Preventing people from entering or exiting a venue is disruption." }
+      ]
+    },
+    /* 3 */ {
+      prompt: "Which of these is disruption?",
+      why: "Disruption interferes with the orderly process of an event or keeps guests, attendees, or the program or event host from speaking, hearing, or being heard. Chanting, yelling, and clapping are listed examples.",
+      options: [
+        { t: "A group chants throughout the presentation.", ok: true,
+          fb: "Chanting interferes with the orderly process of the event and keeps others from hearing." },
+        { t: "A person holds a small sign that blocks no one’s view.", ok: false,
+          fb: "This is dissent. A sign is acceptable as long as it is not affixed, does not make a direct threat, and does not block others’ view." },
+        { t: "A person puts tape over their mouth.", ok: false,
+          fb: "This is dissent. It does not prevent the event from proceeding." },
+        { t: "A few attendees quietly walk out without blocking anyone.", ok: false,
+          fb: "A non-disruptive, non-obstructive walk-out is dissent." }
+      ]
+    },
+    /* 4 */ {
+      prompt: "You arrive early at an event. Which of these should you do?",
+      why: "Arrive early, introduce yourself to the program or event host and to DOSS and Hanover Police if they are present, and make sure everyone is on the same page about protocols and response before the event begins.",
+      options: [
+        { t: "Introduce yourself to the program or event host, and to DOSS and Hanover Police if present, and confirm everyone is aligned on protocols.", ok: true,
+          fb: "Settling roles and protocols before the event begins is the point of arriving early." },
+        { t: "Take a seat near the speaker so you can hear everything.", ok: false,
+          fb: "A seat near the speaker is not the goal. You want a position where you can see most attendees, and you want to connect with the program or event host and any security first." },
+        { t: "Wait until a disruption begins to introduce yourself.", ok: false,
+          fb: "Protocols need to be settled before the event begins. Waiting leaves everyone guessing about roles." },
+        { t: "Ask the program or event host for authority to remove disruptive attendees.", ok: false,
+          fb: "Facilitators do not enforce policies, make physical contact, or decide on discipline or arrest. Your task is to align on protocols, not to gain authority." }
+      ]
+    },
+    /* 5 */ {
+      prompt: "Before the event begins, what should you confirm about the program or event host’s preparation?",
+      why: "Program and event hosts are expected to have a plan and messaging for an initial response and to be ready to moderate any Q&A. If you do not already know, ask whether there will be a Q&A.",
+      options: [
+        { t: "That the program or event host has a plan and messaging to address a disruption first.", ok: true,
+          fb: "The program or event host is the first to address a disruption, so their plan shapes everything that follows." },
+        { t: "That the program or event host will let you give the opening remarks.", ok: false,
+          fb: "Facilitators should not interfere with the guest’s lecture, presentation, or debate. Your role is to observe and support." },
+        { t: "That the guest has agreed to answer every question from the audience.", ok: false,
+          fb: "That is not your concern. You do ask whether there will be a Q&A and whether the program or event host is prepared to moderate it." },
+        { t: "That the program or event host will sit near the entrance.", ok: false,
+          fb: "Where the program or event host sits is not the issue. What matters is that a plan and messaging are in place." }
+      ]
+    },
+    /* 6 */ {
+      prompt: "Where should a Facilitator stand or sit during the event?",
+      why: "From the back of the room, or any position that shows most attendees, you can observe without interfering.",
+      options: [
+        { t: "At the back of the room, or anywhere with a view of most attendees.", ok: true,
+          fb: "This lets you observe the whole room without interfering." },
+        { t: "Next to the speaker, so you can step in quickly.", ok: false,
+          fb: "Standing beside the speaker risks interfering with the guest’s presentation. A position with a view of most attendees works better." },
+        { t: "With the group you expect to dissent, to keep them calm.", ok: false,
+          fb: "Joining a group undermines your neutrality, and it assumes you know who will dissent. Stay where you can see most of the room." },
+        { t: "Outside the room, so you do not distract anyone.", ok: false,
+          fb: "You need to see the room to observe it. A spot at the back keeps you unobtrusive and informed." }
+      ]
+    },
+    /* 7 */ {
+      prompt: "While you scan the crowd for potential dissent or disruption, which approach is right?",
+      why: "Assessing the crowd is part of the role, but it must be done without bias and without profiling.",
+      options: [
+        { t: "Scan for potential dissent or disruption, and avoid bias and profiling.", ok: true,
+          fb: "Observation is part of your presence at the event, and it has to be fair to everyone in the room." },
+        { t: "Focus on people whose appearance suggests they disagree with the speaker.", ok: false,
+          fb: "That is profiling. Appearance does not tell you who will dissent or disrupt." },
+        { t: "Skip the scan, because the program or event host handles all observation.", ok: false,
+          fb: "Observing is part of your role. The program or event host has responsibilities too, but you provide a presence and watch for potential disruption." },
+        { t: "Ask attendees what they think of the speaker.", ok: false,
+          fb: "Asking attendees about their views breaks neutrality and may interfere with the event." }
+      ]
+    },
+    /* 8 */ {
+      prompt: "A disruption continues after the program or event host has addressed it, and there is no imminent threat. What is the usual order of response from there?",
+      why: "The usual order is the program or event host, then the Facilitator, then DOSS, then Hanover Police. If DOSS officers in plain clothes and in uniform are both on site, that adds a step. Circumstances such as noise level, the nature of the disruption, and the number of people involved can change the response.",
+      options: [
+        { t: "The Facilitator, then DOSS, then Hanover Police.", ok: true,
+          fb: "Each step hands off to the next only if the one before it does not stop the disruption." },
+        { t: "Hanover Police first, then DOSS, then the Facilitator.", ok: false,
+          fb: "Police step in last, after the program or event host, the Facilitator, and DOSS." },
+        { t: "DOSS first, then the Facilitator, then Hanover Police.", ok: false,
+          fb: "The Facilitator makes the first approach, before DOSS." },
+        { t: "The Facilitator, then Hanover Police, then DOSS.", ok: false,
+          fb: "DOSS comes before Hanover Police. DOSS attempts to resolve the disruption, and it contacts law enforcement if needed." }
+      ]
+    },
+    /* 9 */ {
+      prompt: "When should you call 911 instead of working through the usual order of response?",
+      why: "An imminent threat includes the threat of violence, the presence of a weapon, or someone at risk of physical harm. In that case, call 911. A disruption that is merely loud or lasting is not a reason to skip steps, and de-escalation can take several minutes.",
+      options: [
+        { t: "When there is an imminent threat, such as violence, a weapon, or someone at risk of physical harm.", ok: true,
+          fb: "Safety comes first, and these situations do not wait for the usual order." },
+        { t: "Whenever a disruption lasts more than a few minutes.", ok: false,
+          fb: "Be patient. De-escalating a disruption can take several minutes, and length alone is not an imminent threat." },
+        { t: "Whenever the program or event host asks you to.", ok: false,
+          fb: "The trigger is the situation, not who asks. Call 911 when there is an imminent threat." },
+        { t: "Whenever someone refuses to stop or leave.", ok: false,
+          fb: "Refusing to stop moves the response to the next step, usually DOSS, unless there is an imminent threat." }
+      ]
+    },
+    /* 10 */ {
+      prompt: "Which of these is something a Facilitator may do at an event?",
+      why: "Facilitators offer guidance on the Freedom of Expression and Dissent policy. They do not enforce policies, express empathy for those dissenting or disrupting, decide on discipline or arrest, interfere with the guest, make physical contact, take photos, or comment on the event or to the media.",
+      options: [
+        { t: "Offer guidance on the Freedom of Expression and Dissent policy.", ok: true,
+          fb: "This is part of the role." },
+        { t: "Take photos of a disruption to attach to the debrief form.", ok: false,
+          fb: "Facilitators do not take photos." },
+        { t: "Tell the people disrupting that you understand their frustration.", ok: false,
+          fb: "Facilitators do not express empathy for or with those dissenting or disrupting." },
+        { t: "Move between the people disrupting and the stage to block them.", ok: false,
+          fb: "Facilitators do not make physical contact or escalate the situation." }
+      ]
+    },
+    /* 11 */ {
+      prompt: "When do you complete the debrief form?",
+      why: "If there is a disruption or an incident of note, you complete the debrief form as soon as possible. Designated parties review it.",
+      options: [
+        { t: "As soon as possible after the event, if there is a disruption or something of note to report.", ok: true,
+          fb: "Prompt reports are more accurate and more useful to the people who review them." },
+        { t: "At the end of the term, with your other paperwork.", ok: false,
+          fb: "Details fade. Complete the form as soon as possible after the event." },
+        { t: "Before the event, so the program or event host can review it.", ok: false,
+          fb: "The form reports what happened, so it comes after the event." },
+        { t: "Never, if the event ended without an arrest.", ok: false,
+          fb: "A disruption or an incident of note calls for a form whether or not anyone was arrested." }
+      ]
+    },
+    /* 12: scenario */ {
+      prompt: "Partway through a guest speaker’s talk, attendees in the middle rows hold up large signs that block the view of those behind them. Others play music from their laptops and talk loudly as the speaker tries to address the room. The program or event host has not yet said anything. What is the correct course of action?",
+      why: "Blocked views and loud noise interfere with others’ ability to see and hear, which makes this disruption. The program or event host addresses it first, and in most cases the Facilitator serves as a secondary responder in a support role.",
+      options: [
+        { t: "Let the program or event host address it first, and be ready to support.", ok: true,
+          fb: "The program or event host is the first responder. You are ready to step in if the disruption continues." },
+        { t: "Take the signs and laptops from the attendees.", ok: false,
+          fb: "Facilitators do not make physical contact or escalate the situation." },
+        { t: "Call Hanover Police right away.", ok: false,
+          fb: "There is no imminent threat, and the usual order runs through the program or event host, the Facilitator, and DOSS before Hanover Police." },
+        { t: "Take no action, since signs and music are forms of dissent.", ok: false,
+          fb: "Signs that block others’ view and noise that drowns out the speaker interfere with the event. That is disruption, not dissent." }
+      ]
+    },
+    /* 13: scenario */ {
+      prompt: "During a moderated Q&A, the program or event host has asked each person to ask one question. An attendee grabs the microphone, gives a long opening statement, asks a question, and then keeps going back and forth with the guest. What is the correct course of action?",
+      why: "Not abiding by the program or event host’s expectations and monopolizing Q&A time are disruption. The program or event host or moderator addresses it first, and the Facilitator supports.",
+      options: [
+        { t: "Let the program or event host or moderator remind the attendee of the Q&A expectations, and offer support if needed.", ok: true,
+          fb: "The Q&A rules belong to the program or event host, so the program or event host or moderator addresses it first." },
+        { t: "Take the microphone from the attendee.", ok: false,
+          fb: "Facilitators do not make physical contact or escalate the situation." },
+        { t: "Take no action, since asking questions is expression.", ok: false,
+          fb: "Asking a question is expression, but ignoring the one-question rule and monopolizing time interferes with others. That is disruption." },
+        { t: "Tell the attendee that you think their questions are inappropriate.", ok: false,
+          fb: "Facilitators do not comment on the nature of the event or the required response, and the program or event host is the first responder." }
+      ]
+    },
+    /* 14: scenario */ {
+      prompt: "A high-profile judge begins to speak, and a group of students starts clapping and chanting against the judge’s presence. The program or event host’s request to stop has not worked, so you approach the students. What is the correct course of action?",
+      why: "In a sustained disruption, identify yourself, ask the people disrupting to stop, and offer alternatives such as taking it outside or other ways to dissent. Expressing empathy or agreement undermines neutrality and can derail the event.",
+      options: [
+        { t: "Identify yourself, ask them to stop, and offer alternatives such as taking it outside or other ways to dissent.", ok: true,
+          fb: "This follows the recommended steps and stays neutral about the judge." },
+        { t: "Tell them you understand why they are upset and share their concerns about the judge.", ok: false,
+          fb: "Facilitators do not express empathy for or with those disrupting. Taking a side can upset the guest and end the event." },
+        { t: "Tell them that you will have them arrested if they do not stop.", ok: false,
+          fb: "Facilitators do not make decisions about discipline or arrest, and they do not escalate the situation." },
+        { t: "Stay back and wait, since chanting and clapping are dissent.", ok: false,
+          fb: "Chanting and clapping interfere with the event. That is disruption, and a sustained one calls for a response." }
+      ]
+    },
+    /* 15: scenario */ {
+      prompt: "You have asked a person who is disrupting an event to stop, and the person refuses. DOSS officers are on site. What is the correct course of action?",
+      why: "When a Facilitator’s approach does not stop the disruption, the next step is DOSS. Connect with the officers, explain the situation, and discuss next steps. Facilitators do not take photos, make physical contact, or decide on discipline or arrest.",
+      options: [
+        { t: "Connect with the DOSS officers to explain the situation and discuss next steps.", ok: true,
+          fb: "DOSS is the next step in the usual order of response." },
+        { t: "Take a photo of the person so DOSS can identify them later.", ok: false,
+          fb: "Facilitators do not take photos." },
+        { t: "Escort the person out of the venue yourself.", ok: false,
+          fb: "Facilitators do not make physical contact or escalate the situation." },
+        { t: "Wait until the event ends and note it on the debrief form.", ok: false,
+          fb: "A sustained disruption needs a response now. The debrief form comes after the event." }
+      ]
+    },
+    /* 16: scenario */ {
+      prompt: "After an event with a disruption, a reporter from a student newspaper stops you in the hallway. The reporter asks what happened and what you think of the protest. What is the correct course of action?",
+      why: "Facilitators do not comment to the media on the protest or the event. All media inquiries go to the Office of Communications or a College spokesperson.",
+      options: [
+        { t: "Decline to comment, and direct the reporter to the Office of Communications or a College spokesperson.", ok: true,
+          fb: "All media inquiries go to Communications or a College spokesperson." },
+        { t: "Give a brief factual summary, since you were there.", ok: false,
+          fb: "Even a factual summary is a comment on the event. Facilitators do not offer comment to the media." },
+        { t: "Explain that you were neutral, and share your own view off the record.", ok: false,
+          fb: "Facilitators do not comment on the protest or the event, on or off the record." },
+        { t: "Refer the reporter to the program or event host.", ok: false,
+          fb: "Media inquiries go to the Office of Communications or a College spokesperson, not to the program or event host." }
+      ]
+    },
+    /* 17: scenario */ {
+      prompt: "A group stages a quiet walk-out during a talk. Instead of leaving, they stand in the doorway so no one else can enter. The program or event host has already asked them to move, and they have not. What is the correct course of action?",
+      why: "A walk-out is dissent only while it is non-disruptive and non-obstructive. Blocking the entrance prevents people from entering or exiting, so the dissent has become disruption. The program or event host has already made the first request, so the Facilitator is next in the usual order of response. If the request does not work, the next step is DOSS.",
+      options: [
+        { t: "Since the program is still moving forward and attendees are not being disrupted, approach, identify yourself, and ask them to move out of the doorway and continue outside.", ok: true,
+          fb: "The program or event host has already made the first request, so the Facilitator is next in the usual order of response." },
+        { t: "Treat it as dissent, since the group has stopped speaking.", ok: false,
+          fb: "Silence does not make it dissent. Preventing people from entering is disruption." },
+        { t: "Physically move the group out of the doorway.", ok: false,
+          fb: "Facilitators do not make physical contact or escalate the situation." },
+        { t: "Call DOSS right away, before making any request.", ok: false,
+          fb: "DOSS is the step after the Facilitator. Make your request first, and involve DOSS if it does not work." }
+      ]
+    }
+  ];
+
+  /* ---------- Slides ---------- */
+  var SLIDES = [
+    { t: "title" },
+
+    { t: "content", title: "What you will cover", body: [
+      { p: "By the end of this module, you will be able to:" },
+      { ul: [
+        "describe the Facilitator role",
+        "distinguish dissent from disruption",
+        "walk through what you do before, during, and after an event",
+        "state the usual order of response to a disruption",
+        "know what Facilitators do not do on site"
+      ] },
+      { callout: "Short knowledge checks appear along the way, and scenarios close out the module. There is no passing score, and you can restart as often as you like." }
+    ] },
+
+    { t: "content", title: "Why Dartmouth has Facilitators", body: [
+      { p: "Dartmouth prizes, defends, and upholds freedom of expression and dissent as fundamental to its academic mission." },
+      { p: "That mission relies on open discourse and the free exchange of ideas. The Facilitator program supports events hosted by recognized student organizations, departments, faculty, and the institution, and gives program and event hosts and attendees guidance on the Freedom of Expression and Dissent policy." }
+    ] },
+
+    { t: "content", title: "The bounds of that freedom", body: [
+      { p: "The right to express and dissent is not unfettered. Its exercise:" },
+      { ul: [
+        "must allow others at Dartmouth to exercise the same freedom",
+        "must not deliberately obstruct the principal functions and activities of the institution",
+        "must not be unlawful or prohibited conduct such as harassment, discrimination, retaliation, coercion, or threat"
+      ] },
+      { callout: "Within those bounds, expression and dissent are broadly protected. Any limit must be content and viewpoint neutral and narrowly tailored, and limits are the exception, not the norm." }
+    ] },
+
+    { t: "content", title: "Your role", body: [
+      { p: "A Facilitator is a viewpoint neutral observer who serves without bias. In practice, you:" },
+      { ul: [
+        "provide a presence at the events you are assigned",
+        "address a disruption if one arises",
+        "offer guidance on the Freedom of Expression and Dissent policy and its guidelines"
+      ] },
+      { callout: "Neutrality runs in every direction. You do not side with the program or event host, the speaker, those dissenting, or those disrupting." }
+    ] },
+
+    { t: "content", title: "A buffer, and a record", body: [
+      { p: "While it is not always possible, given the intent of those disrupting a program, Facilitators can ideally quell a disruption. Doing so prevents the people disrupting from being physically removed from the venue and possibly arrested." },
+      { p: "If there is a disruption or an incident of note, you complete the debrief form as soon as possible. Designated parties review it." }
+    ] },
+
+    { t: "check", q: 0 },
+
+    { t: "content", title: "Policies to know", body: [
+      { p: "Know these as a frame of reference:" },
+      { ul: [
+        "the Freedom of Expression and Dissent policy",
+        "the Standards of Conduct",
+        "the Corrective Action Policy for employees",
+        "state law on criminal trespass and disorderly conduct"
+      ] },
+      { callout: "Facilitators do not enforce these policies. You use them to understand the situation and to offer guidance." }
+    ] },
+
+    { t: "check", q: 1 },
+
+    { t: "content", title: "What is dissent?", body: [
+      { p: "Dissent is the expression of opinions, views, or values at variance with those being expressed by others, in a manner that does not obstruct, disrupt, or threaten anyone, the campus community, or the functioning of an event." },
+      { p: "Dissent might be distracting, but it is not disabling. It does not interfere with the orderly process of the event or with others’ ability to speak or hear." }
+    ] },
+
+    { t: "content", title: "Examples of dissent", body: [
+      { ul: [
+        "holding up cards, signs, or flags, as long as they are not affixed, make no direct threat, and do not block others’ view",
+        "putting tape over the mouth",
+        "staging a non-disruptive, non-obstructive walk-out",
+        "turning one’s back on a guest or speaker, as long as they are not blocking anyone’s view of the program",
+        "alternative programming",
+        "any other action that does not prevent the event from proceeding"
+      ] }
+    ] },
+
+    { t: "content", title: "What is disruption?", body: [
+      { p: "Disruption interferes with the orderly process of an event. It keeps guests, attendees, or the program or event host from speaking, hearing, or being heard." },
+      { p: "Examples include:" },
+      { ul: [
+        "chanting, yelling, or clapping",
+        "“shouting down” a speaker, or a “heckler’s veto”",
+        "blocking others’ ability to see or watch the event",
+        "preventing attendees or guests from entering or exiting a venue",
+        "not abiding by program or event host expectations or requirements",
+        "monopolizing time during a Q&A"
+      ] },
+      { callout: "Civil disobedience is not protected and may result in removal, disciplinary action, or arrest." }
+    ] },
+
+    { t: "content", title: "When dissent becomes disruption", body: [
+      { p: "Dissent can turn into disruption. Two examples:" },
+      { ul: [
+        "A staged walk-out turns into dissenters blocking the venue entrance so no one can enter.",
+        "People holding signs in the back of the room begin to yell, or move to places where the signs block others’ view of the guest, speaker, or panelists."
+      ] }
+    ] },
+
+    { t: "check", q: 2 },
+    { t: "check", q: 3 },
+
+    { t: "content", title: "Before you arrive", body: [
+      { p: "The program liaison tells the program or event host that a Facilitator will attend. You, in turn:" },
+      { ul: [
+        "gather what the liaison can tell you, such as the time, the place, and anything on the radar",
+        "review the best practice guidelines"
+      ] }
+    ] },
+
+    { t: "content", title: "When you arrive", body: [
+      { p: "Arrive early and introduce yourself to the program or event host. If DOSS and Hanover Police are present, introduce yourself to them as well." },
+      { p: "Make sure all of you are on the same page about protocols and response before the event begins." }
+    ] },
+
+    { t: "check", q: 4 },
+
+    { t: "content", title: "Confirm the program or event host’s plan", body: [
+      { p: "The program or event host should have a plan and messaging in place to address a disruption first." },
+      { p: "If you do not already know, ask whether there will be a Q&A and whether the program or event host is prepared to moderate it." }
+    ] },
+
+    { t: "check", q: 5 },
+
+    { t: "content", title: "Where to stand", body: [
+      { p: "Stand in the back of the room, or in a position where you can see most attendees." },
+      { p: "From there you can observe the whole room without interfering with the guest or the program." }
+    ] },
+
+    { t: "check", q: 6 },
+
+    { t: "content", title: "What to watch", body: [
+      { p: "Scan and assess the crowd to identify potential dissent or disruption." },
+      { callout: "Avoid bias and profiling." }
+    ] },
+
+    { t: "check", q: 7 },
+
+    { t: "content", title: "If a disruption begins", body: [
+      { p: "The program or event host addresses it first. In most cases, a Facilitator serves as a secondary responder, deferring to the program or event host and taking a support role that varies with the circumstances." },
+      { p: "Be patient. It can take several minutes to de-escalate a disruption." }
+    ] },
+
+    { t: "content", title: "The usual order of response", body: [
+      { p: "If a disruption continues, the usual order is:" },
+      { ul: [
+        "the program or event host",
+        "the Facilitator",
+        "DOSS",
+        "Hanover Police"
+      ] },
+      { callout: "If DOSS officers in plain clothes and in uniform are both on site, that adds a step. Circumstances such as noise level, the nature of the disruption, and the number of people involved can change the response." }
+    ] },
+
+    { t: "check", q: 8 },
+
+    { t: "content", title: "Imminent threats", body: [
+      { p: "If there is an imminent threat, call 911." },
+      { p: "An imminent threat includes the threat of violence, the presence of a weapon, or someone at risk of physical harm." }
+    ] },
+
+    { t: "check", q: 9 },
+
+    { t: "content", title: "What Facilitators do not do", body: [
+      { p: "Facilitators do not:" },
+      { ul: [
+        "enforce policies",
+        "express empathy for or with those dissenting or disrupting",
+        "make decisions regarding discipline or arrest",
+        "interfere with the guest’s lecture, presentation, or debate",
+        "make physical contact or escalate the situation",
+        "take photos",
+        "comment on the nature of the event, the protest, or the required response",
+        "offer comment to the media on the protest or the event"
+      ] },
+      { callout: "Direct any media inquiries to the Office of Communications or a College spokesperson." }
+    ] },
+
+    { t: "check", q: 10 },
+
+    { t: "content", title: "After the event", body: [
+      { p: "Complete the debrief form as soon as possible if there was a disruption or an incident of note." },
+      { p: "Direct any media inquiries to the Office of Communications or a College spokesperson." }
+    ] },
+
+    { t: "check", q: 11 },
+
+    { t: "content", title: "Key points", body: [
+      { ul: [
+        "A Facilitator is a neutral observer: a presence, a buffer, and a source of guidance.",
+        "Dissent does not obstruct or interfere with the event. Disruption does.",
+        "Arrive early and align with the program or event host, DOSS, and Hanover Police on protocols.",
+        "Stand where you can see most attendees, and scan without bias or profiling.",
+        "The usual order of response is the program or event host, the Facilitator, DOSS, and Hanover Police.",
+        "Call 911 for an imminent threat.",
+        "Do not enforce policies, express empathy, make physical contact, take photos, or speak to the media.",
+        "Complete the debrief form as soon as possible."
+      ] }
+    ] },
+
+    { t: "content", title: "Scenarios", body: [
+      { p: "Each of the next six scenarios describes something that could happen on site. For each one, choose the correct course of action." },
+      { callout: "As before, there is no passing score, and every answer comes with an explanation." }
+    ] },
+
+    { t: "check", q: 12, scenario: true },
+    { t: "check", q: 13, scenario: true },
+    { t: "check", q: 14, scenario: true },
+    { t: "check", q: 15, scenario: true },
+    { t: "check", q: 16, scenario: true },
+    { t: "check", q: 17, scenario: true },
+
+    { t: "end" }
+  ];
+
+  // Number the knowledge checks.
+  var checkCount = 0;
+  SLIDES.forEach(function (s) { if (s.t === "check") { checkCount += 1; s.n = checkCount; } });
+
+  /* ---------- State and helpers ---------- */
+  var slideEl = document.getElementById("slide");
+  var backBtn = document.getElementById("back");
+  var nextBtn = document.getElementById("next");
+  var counter = document.getElementById("counter");
+  var fill = document.getElementById("fill");
+  var state = { pos: 0, answers: {}, order: [] };
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = a[k]; a[k] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function reset() {
+    state.pos = 0;
+    state.answers = {};
+    state.order = QUESTIONS.map(function (q) { return shuffle(q.options); });
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderBody(container, body) {
+    body.forEach(function (b) {
+      if (b.p) container.appendChild(el("p", null, b.p));
+      else if (b.ul) {
+        var ul = el("ul");
+        b.ul.forEach(function (item) { ul.appendChild(el("li", null, item)); });
+        container.appendChild(ul);
+      } else if (b.callout) {
+        var c = el("div", "callout");
+        c.appendChild(el("p", null, b.callout));
+        container.appendChild(c);
+      }
+    });
+  }
+
+  function renderTitle() {
+    slideEl.className = "slide title-slide";
+    slideEl.innerHTML = "";
+    slideEl.appendChild(el("p", "kicker", "Open Expression Facilitator Refresher"));
+    var h = el("h1", null, "Module one: Your role on site");
+    h.id = "slide-heading";
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    slideEl.appendChild(el("p", null, "Work through the slides at your own pace. Use Next and Back to move, or the arrow keys."));
+    slideEl.appendChild(el("p", null, "There is no passing score, and you can restart as often as you like."));
+    return h;
+  }
+
+  function renderContent(s) {
+    slideEl.className = "slide";
+    slideEl.innerHTML = "";
+    var h = el("h2", null, s.title);
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    renderBody(slideEl, s.body);
+    return h;
+  }
+
+  function renderCheck(s) {
+    slideEl.className = "slide";
+    slideEl.innerHTML = "";
+    var q = QUESTIONS[s.q];
+    var opts = state.order[s.q];
+    slideEl.appendChild(el("p", "check-tag", (s.scenario ? "Scenario" : "Knowledge check") + ", question " + words(s.n) + " of " + words(checkCount)));
+    var prompt = el("p", "q-prompt", q.prompt);
+    prompt.id = "q-prompt";
+    prompt.tabIndex = -1;
+    slideEl.appendChild(prompt);
+
+    var list = el("ul", "opts");
+    list.setAttribute("aria-labelledby", "q-prompt");
+    var buttons = [];
+    var fbBox = el("div");
+    fbBox.setAttribute("aria-live", "polite");
+    var hint = el("p", "hint", "Choose an answer to continue.");
+
+    opts.forEach(function (o) {
+      var li = el("li");
+      var b = el("button", "opt", o.t);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        if (state.answers[s.q]) return;
+        state.answers[s.q] = o;
+        lock(buttons, o);
+        showFeedback(fbBox, q, o);
+        hint.remove();
+        updateNav();
+        nextBtn.focus({ preventScroll: true });
+        fbBox.scrollIntoView({ block: "nearest" });
+      });
+      buttons.push({ btn: b, opt: o });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    slideEl.appendChild(list);
+    slideEl.appendChild(fbBox);
+
+    if (state.answers[s.q]) {
+      lock(buttons, state.answers[s.q]);
+      showFeedback(fbBox, q, state.answers[s.q]);
+    } else {
+      slideEl.appendChild(hint);
+    }
+    return prompt;
+  }
+
+  function lock(buttons, picked) {
+    buttons.forEach(function (x) {
+      x.btn.disabled = true;
+      if (x.opt.ok) x.btn.classList.add("right");
+      else if (x.opt === picked) x.btn.classList.add("chosen-wrong");
+    });
+  }
+
+  function showFeedback(box, q, opt) {
+    box.innerHTML = "";
+    var f = el("div", "feedback " + (opt.ok ? "good" : "learn"));
+    f.appendChild(el("p", "verdict sans", opt.ok ? "That is correct." : "Not quite, and here is why."));
+    f.appendChild(el("p", null, opt.fb));
+    f.appendChild(el("p", null, q.why));
+    box.appendChild(f);
+  }
+
+  function renderEnd() {
+    slideEl.className = "slide end-slide";
+    slideEl.innerHTML = "";
+    var total = QUESTIONS.length;
+    var picks = QUESTIONS.map(function (q, i) { return { q: q, picked: state.answers[i] }; });
+    var correct = picks.filter(function (a) { return a.picked && a.picked.ok; }).length;
+
+    var h = el("h2", null, "You have reached the end of module one");
+    h.tabIndex = -1;
+    slideEl.appendChild(h);
+    slideEl.appendChild(el("p", "score", "You answered " + words(correct) + " of " + words(total) + " knowledge checks correctly."));
+    slideEl.appendChild(el("p", null, "There is no passing score. Restart the module whenever you want more practice. The answer choices come back in a new order."));
+
+    var missed = picks.filter(function (a) { return a.picked && !a.picked.ok; });
+    if (missed.length) {
+      slideEl.appendChild(el("p", "sans hint", "Questions to revisit:"));
+      var ul = el("ul", "review");
+      missed.forEach(function (a) {
+        var li = el("li");
+        li.appendChild(el("p", "rq", a.q.prompt));
+        var right = a.q.options.filter(function (o) { return o.ok; })[0];
+        li.appendChild(el("p", "ra", "Best answer: " + right.t));
+        ul.appendChild(li);
+      });
+      slideEl.appendChild(ul);
+    }
+
+    var done = el("div", "callout");
+    done.appendChild(el("p", null, "Record your completion with the short form. Completion means you worked through the module, not that you reached a particular score."));
+    slideEl.appendChild(done);
+
+    var actions = el("div", "actions");
+    var link;
+    if (COMPLETION_FORM_URL) {
+      link = el("a", "btn", "Record my completion");
+      link.href = COMPLETION_FORM_URL;
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      link = el("span", "btn", "Completion form link not set yet");
+      link.setAttribute("aria-disabled", "true");
+    }
+    actions.appendChild(link);
+    var again = el("button", "btn secondary", "Restart the module");
+    again.type = "button";
+    again.addEventListener("click", function () { reset(); go(0); });
+    actions.appendChild(again);
+    slideEl.appendChild(actions);
+    return h;
+  }
+
+  function updateNav() {
+    var s = SLIDES[state.pos];
+    var last = state.pos === SLIDES.length - 1;
+    backBtn.disabled = state.pos === 0;
+    nextBtn.style.visibility = last ? "hidden" : "visible";
+    nextBtn.textContent = state.pos === 0 ? "Start" : "Next";
+    nextBtn.disabled = (s.t === "check" && !state.answers[s.q]);
+    counter.textContent = "Slide " + words(state.pos + 1) + " of " + words(SLIDES.length);
+    fill.style.width = (state.pos / (SLIDES.length - 1) * 100) + "%";
+  }
+
+  function render() {
+    var s = SLIDES[state.pos];
+    var focusTarget;
+    if (s.t === "title") focusTarget = renderTitle();
+    else if (s.t === "content") focusTarget = renderContent(s);
+    else if (s.t === "check") focusTarget = renderCheck(s);
+    else focusTarget = renderEnd();
+    updateNav();
+    window.scrollTo(0, 0);
+    if (focusTarget && state.pos !== 0) focusTarget.focus({ preventScroll: true });
+  }
+
+  function go(n) {
+    if (n < 0 || n >= SLIDES.length) return;
+    state.pos = n;
+    render();
+  }
+
+  backBtn.addEventListener("click", function () { go(state.pos - 1); });
+  nextBtn.addEventListener("click", function () { if (!nextBtn.disabled) go(state.pos + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" && !nextBtn.disabled && nextBtn.style.visibility !== "hidden") go(state.pos + 1);
+    else if (e.key === "ArrowLeft" && !backBtn.disabled) go(state.pos - 1);
+  });
+
+  reset();
+  render();
+})();
+</script>
+</body>
+</html>
